@@ -8,18 +8,18 @@ const cookieButton = document.getElementById("cookieButton");
 const cookieCountDisplay = document.getElementById("totalCookies");
 const cpsDisplay = document.getElementById("cps");
 const cookiesPerClickDisplay = document.getElementById("cookiesPerClick");
+const upgradesContainer = document.getElementById("upgrades");
 
 cookieButton.addEventListener("click", () => {
     cookieCount += cookiesPerClick;
-    cookieCountDisplay.textContent = cookieCount;
+    updateDisplay();
+    saveGame();
 });
 
 setInterval(() => {
     cookieCount += cps;
-    cookieCountDisplay.textContent = cookieCount;
+    updateDisplay();
 }, 1000);
-
-const upgradesContainer = document.getElementById("upgrades");
 
 function updateDisplay() {
     cookieCountDisplay.textContent = cookieCount;
@@ -41,6 +41,7 @@ fetch("https://cookie-upgrade-api.vercel.app/api/upgrades")
             cookieCount -= upgrade.cost;
             cps += upgrade.increase;
             updateDisplay();
+            saveGame();
         }
     });
 
@@ -48,6 +49,30 @@ fetch("https://cookie-upgrade-api.vercel.app/api/upgrades")
     });
 })
 
+function saveGame() {
+    const saveData = {
+        cookieCount,
+        cps,
+        cookiesPerClick
+    };
+    localStorage.setItem("cookieClickerSave", JSON.stringify(saveData));
+}
 
+function  loadGame() {
+    const saved = localStorage.getItem("cookieClickerSave");
+    if (saved) {
+        const data = JSON.parse(saved);
+         cookieCount = data.cookieCount || 0;
+         cps = data.cps || 0;
+         cookiesPerClick = data.cookiesPerClick || 1;
+
+
+
+
+    }
+}
+
+loadGame();
+updateDisplay();
 
     
