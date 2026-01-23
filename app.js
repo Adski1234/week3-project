@@ -1,7 +1,7 @@
 console.log("Yo! Whasupp?")
 
 let cookieCount = 0;
-let cps = 100;
+let cps = 0;
 let cookiesPerClick =1;
 
 const cookieButton = document.getElementById("cookieButton");
