@@ -1,0 +1,42 @@
+body {
+    font-family: "Patrick Hand", cursive;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.game {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content:center;
+    align-items: flex-start;
+}
+
+.column {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+#cookieButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    line-height: 0;
+}
+
+#cookieButton img {
+    width: 100px;
+    height: auto;
+    display: block;
+
+}
+
+#upgrades button{
+    display: block;
+    margin: 8px auto;
+    padding: 8px 12px;
+}
+

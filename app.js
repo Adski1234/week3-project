@@ -19,6 +19,7 @@ cookieButton.addEventListener("click", () => {
 setInterval(() => {
     cookieCount += cps;
     updateDisplay();
+    saveGame();
 }, 1000);
 
 function updateDisplay() {
